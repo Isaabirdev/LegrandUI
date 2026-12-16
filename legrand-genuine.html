@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Legrand Genuine Product Verification</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #e9edf3;
+        }
+
+        .mobile {
+            max-width: 420px;
+            margin: auto;
+            min-height: 100vh;
+            background: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /*********************
+    HEADER
+    *********************/
+        .header {
+            background: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            width: 170px;
+        }
+
+        /*********************
+    PAGE COMMON
+    *********************/
+        .page {
+            display: none;
+            padding: 25px;
+            animation: fade .5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /*********************
+    QR LOADER DESIGN
+    *********************/
+        .scan-container {
+            width: 160px;
+            height: 160px;
+            margin: 25px auto;
+            border-radius: 25px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .12);
+            position: relative;
+        }
+
+        .qr-box {
+            width: 110px;
+            height: 110px;
+            border: 4px solid #E30613;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .qr-box:before,
+        .qr-box:after {
+            content: "";
+            position: absolute;
+            background: #E30613;
+        }
+
+        .qr-box:before {
+            width: 30px;
+            height: 4px;
+            top: -4px;
+            left: 20px;
+        }
+
+        .qr-box:after {
+            height: 30px;
+            width: 4px;
+            left: -4px;
+            top: 20px;
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 102px;
+            height: 3px;
+            background: #E30613;
+            left: 0px;
+            animation: scan 2s infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 20px;
+            }
+
+            100% {
+                top: 120px;
+            }
+        }
+
+        .loader-title {
+            text-align: center;
+            font-size: 25px;
+            font-weight: 700;
+            margin-top: 25px;
+        }
+
+        .loader-sub {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .progress {
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 35px;
+            background: #eee;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #E30613, #ff5757);
+        }
+
+        .status {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        /*********************
+    PRODUCT DESIGN
+    *********************/
+        .product-card {
+            background: #fff;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .10);
+        }
+
+        .product-image {
+            height: 190px;
+            background: #f7f8fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-image .success-circle {
+            height: 40px;
+            width: 40px;
+            font-size: 18px;
+            box-shadow: 0 0 0 4px #eafff0, 0 15px 35px rgba(24, 185, 87, .4);
+            position: absolute;
+            right: 14px;
+            top: 14px;
+        }
+
+        .product-image .success-circle[hidden] {
+            display: none;
+        }
+
+        .scan-pill {
+            position: absolute;
+            right: 14px;
+            top: 14px;
+            background: #eef2ff;
+            color: #334155;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .scan-pill[hidden] {
+            display: none;
+        }
+
+        .product-image img {
+            width: 150px;
+        }
+
+        .product-body {
+            padding: 22px;
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .product-status {
+            background: #fff7ed;
+            padding: 12px 15px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #b45309;
+            font-size: 14px;
+        }
+
+        .product-status.is-verified {
+            background: #eafff0;
+            color: #18b957;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .detail-row:last-child {
+            border: none;
+        }
+
+        .detail-row span {
+            color: #777;
+        }
+
+        .detail-row strong {
+            font-weight: 600;
+        }
+
+        .feature-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 18px;
+            margin-top: 12px;
+        }
+
+        .feature-icon {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            background: #18b957;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .feature-icon.pending {
+            background: #E30613;
+        }
+
+        .feature-card small {
+            color: #777;
+        }
+
+        .verify-btn {
+            background: #E30613;
+            border: none;
+            padding: 15px;
+            min-height: 48px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .verify-btn:hover {
+            background: #b9000d;
+        }
+
+        .verify-btn:focus-visible,
+        .secondary-btn:focus-visible,
+        .otp-send-btn:focus-visible {
+            outline: 3px solid #0b57d0;
+            outline-offset: 2px;
+        }
+
+        .secondary-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 13px 18px;
+            min-height: 48px;
+            border-radius: 50px;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .secondary-btn:hover {
+            background: #e2e8f0;
+        }
+
+        /*********************
+    VERIFICATION PAGE & FORM
+    *********************/
+        .verify-card {
+            background: #ffffff;
+            border-radius: 25px;
+            padding: 22px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .10);
+        }
+
+        .verify-card-header {
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .verify-card-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+        }
+
+        .verify-card-title:focus {
+            outline: none;
+        }
+
+        .verify-card-sub {
+            font-size: 12.5px;
+            color: #64748b;
+            margin: 4px 0 0;
+        }
+
+        .verify-form {
+            padding: 0;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 4px;
+            margin-block-end: 16px;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .req-star {
+            color: #E30613;
+        }
+
+        .hint {
+            display: block;
+            color: #64748b;
+            font-size: 11.5px;
+            margin-bottom: 2px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .input-row input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .verify-form input {
+            font: inherit;
+            font-size: max(1rem, 1em);
+            padding: 10px 12px;
+            min-height: 48px;
+            border: 1.5px solid #94a3b8;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #0f172a;
+            width: 100%;
+        }
+
+        .verify-form input:focus-visible {
+            outline: 3px solid #0b57d0;
+            outline-offset: 2px;
+        }
+
+        .verify-form input:is(:user-invalid, .user-invalid-fallback) {
+            border-color: #d93025;
+            background-color: #fce8e6;
+        }
+
+        .verify-form input:is(:user-valid, .user-valid-fallback) {
+            border-color: #18b957;
+        }
+
+        .error-msg {
+            display: none;
+            color: #d93025;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .field:has(input:is(:user-invalid, .user-invalid-fallback)) .error-msg {
+            display: block;
+        }
+
+        .otp-send-btn {
+            flex-shrink: 0;
+            border: 1.5px solid #E30613;
+            background: #fff5f5;
+            color: #E30613;
+            font-weight: 600;
+            font-size: 12.5px;
+            padding: 0 12px;
+            min-height: 48px;
+            border-radius: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .otp-send-btn:hover {
+            background: #ffe4e6;
+        }
+
+        .otp-feedback {
+            font-size: 12px;
+            color: #15803d;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 8px 10px;
+            margin-bottom: 14px;
+        }
+
+        .otp-feedback[hidden] {
+            display: none;
+        }
+
+        .dialog-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+
+        /*********************
+    SUCCESS DESIGN
+    *********************/
+        .success-box {
+            background: white;
+            border-radius: 25px;
+            padding: 35px 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .10);
+        }
+
+        .success-circle {
+            height: 120px;
+            width: 120px;
+            margin: auto;
+            border-radius: 50%;
+            background: #18b957;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            font-weight: bold;
+            color: white;
+            box-shadow:
+                0 0 0 15px #eafff0,
+                0 15px 35px rgba(24, 185, 87, .4);
+            animation: successPop .6s;
+        }
+
+        @keyframes successPop {
+            0% {
+                transform: scale(.2);
+            }
+
+            80% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .success-title {
+            font-size: 27px;
+            font-weight: 700;
+            color: #18b957;
+            margin-top: 30px;
+        }
+
+        .success-text {
+            font-size: 14px;
+            line-height: 25px;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .verify-badge {
+            display: inline-block;
+            margin-top: 22px;
+            background: #e8fff0;
+            color: #18b957;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .verified-summary {
+            margin-top: 22px;
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 10px 16px;
+            text-align: left;
+            font-size: 12.5px;
+        }
+
+        .verified-summary .detail-row {
+            padding: 10px 0;
+            gap: 12px;
+        }
+
+        .verified-summary .detail-row strong {
+            text-align: right;
+        }
+
+        .status-successful {
+            color: #18b957;
+            font-weight: 700;
+        }
+
+        .success-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        /*********************
+    CONFETTI
+    *********************/
+        .confetti {
+            position: fixed;
+            top: -20px;
+            z-index: 999;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-50px) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(900px) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile">
+
+        <!-- HEADER -->
+        <div class="header">
+            <img src="images/logo.png" alt="Legrand" class="logo">
+        </div>
+
+        <!-- LOADER PAGE -->
+        <div id="loaderPage" class="page active">
+            <div class="scan-container">
+                <div class="qr-box">
+                    <div class="scan-line"></div>
+                </div>
+            </div>
+
+            <div class="loader-title">
+                Scanning Product
+            </div>
+
+            <div class="loader-sub">
+                Please wait while we read your Legrand product details
+            </div>
+
+            <div class="progress">
+                <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%">
+                </div>
+            </div>
+
+            <div id="status" class="status">
+                Checking QR Code...
+            </div>
+        </div>
+
+        <!-- =========================
+    PRODUCT DETAILS PAGE
+    ========================== -->
+        <div id="productPage" class="page">
+
+            <div class="product-card">
+                <div class="product-image">
+                    <div id="productVerifiedBadge" class="success-circle" hidden aria-label="Verified genuine">✓</div>
+                    <span id="productScannedPill" class="scan-pill">Scanned</span>
+                    <img src="images/product.png" alt="Legrand MCB SP 32A C Curve">
+                </div>
+
+                <div class="product-body">
+                    <h4 class="product-name">
+                        Legrand MCB SP 32A C Curve
+                    </h4>
+
+                    <div id="productStatusBox" class="product-status">
+                        <span>Product Status</span>
+                        <b id="productStatusText">PENDING VERIFICATION</b>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Unique Serial no</span>
+                        <b>LGSW260709000001</b>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Product Code</span>
+                        <strong>LG-MCB-SP32A-C</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Batch Number</span>
+                        <strong>BT260615A</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Manufacturing Date</span>
+                        <strong>15 Jun 2026</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Warranty</span>
+                        <strong>18 Months</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Country</span>
+                        <strong>Made In India</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEATURES -->
+            <div class="feature-card">
+                <div id="featureAuthIcon" class="feature-icon pending">!</div>
+                <div>
+                    <strong id="featureAuthTitle">Authenticity Check Required</strong>
+                    <br>
+                    <small id="featureAuthSub">Tap Verify below to confirm product authenticity</small>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✓</div>
+                <div>
+                    <strong>ISI Certified</strong>
+                    <br>
+                    <small>Quality checked product</small>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✓</div>
+                <div>
+                    <strong>Warranty Available</strong>
+                    <br>
+                    <small>Eligible for official warranty</small>
+                </div>
+            </div>
+
+            <button type="button" id="openVerifyBtn" class="verify-btn w-100 mt-4">
+                Verify
+            </button>
+
+            <button type="button" id="rescanFromProductBtn" class="secondary-btn w-100 mt-2" hidden>
+                Verify Another Product
+            </button>
+
+        </div>
+
+    <!-- =========================
+    VERIFICATION FORM PAGE
+    ========================== -->
+        <div id="verifyPage" class="page">
+            <div class="verify-card">
+                <div class="verify-card-header">
+                    <h2 id="verifyPageTitle" class="verify-card-title" tabindex="-1">Verify Product Authenticity</h2>
+                    <p class="verify-card-sub">Enter your details to confirm this Legrand product is genuine.</p>
+                </div>
+
+                <form id="verifyForm" class="verify-form" novalidate>
+                    <div class="field">
+                        <label for="mobileNumber">Mobile Number <span class="req-star" aria-hidden="true">*</span></label>
+                        <span id="mobileHint" class="hint">10-digit mobile number (e.g. 9876543210)</span>
+                        <div class="input-row">
+                            <input type="tel" id="mobileNumber" name="mobileNumber" autocomplete="tel" inputmode="tel"
+                                enterkeyhint="next" placeholder="9876543210" required aria-describedby="mobileHint"
+                                data-error="mobileError">
+                            <button type="button" id="sendOtpBtn" class="otp-send-btn">Send OTP</button>
+                        </div>
+                        <div id="mobileError" class="error-msg">
+                            <span role="img" aria-label="Error">❌</span> Enter a valid 10-digit mobile number.
+                        </div>
+                    </div>
+
+                    <div id="otpFeedback" class="otp-feedback" role="status" aria-live="polite" hidden></div>
+
+                    <div class="field">
+                        <label for="otpCode">OTP <span class="req-star" aria-hidden="true">*</span></label>
+                        <span id="otpHint" class="hint">4 to 6 digit one-time passcode</span>
+                        <input type="text" id="otpCode" name="otpCode" inputmode="numeric" autocomplete="one-time-code"
+                            autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="6"
+                            pattern="\d{4,6}" placeholder="Enter OTP" required aria-describedby="otpHint"
+                            data-error="otpError">
+                        <div id="otpError" class="error-msg">
+                            <span role="img" aria-label="Error">❌</span> Enter a valid 4 to 6 digit numeric OTP.
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="skuCode">SKU <span class="req-star" aria-hidden="true">*</span></label>
+                        <span id="skuHint" class="hint">Product SKU code (e.g. LG-MCB-SP32A-C)</span>
+                        <input type="text" id="skuCode" name="skuCode" autocorrect="off" autocapitalize="characters"
+                            spellcheck="false" enterkeyhint="next" minlength="3" placeholder="LG-MCB-SP32A-C" required
+                            aria-describedby="skuHint" data-error="skuError">
+                        <div id="skuError" class="error-msg">
+                            <span role="img" aria-label="Error">❌</span> Enter the product SKU (at least 3 characters).
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="uniqueCode">Unique Code <span class="req-star" aria-hidden="true">*</span></label>
+                        <span id="uniqueCodeHint" class="hint">Unique code on package (e.g. LGSW260709000001)</span>
+                        <input type="text" id="uniqueCode" name="uniqueCode" autocorrect="off" autocapitalize="characters"
+                            spellcheck="false" enterkeyhint="done" minlength="4" placeholder="LGSW260709000001" required
+                            aria-describedby="uniqueCodeHint" data-error="uniqueCodeError">
+                        <div id="uniqueCodeError" class="error-msg">
+                            <span role="img" aria-label="Error">❌</span> Enter the unique product code (at least 4 characters).
+                        </div>
+                    </div>
+
+                    <div class="dialog-actions">
+                        <button type="submit" id="submitVerifyBtn" class="verify-btn w-100">Submit &amp; Verify</button>
+                        <button type="button" id="backToProductBtn" class="secondary-btn w-100">Back to Product Details</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- =========================
+    SUCCESS PAGE
+    ========================== -->
+        <div id="successPage" class="page">
+
+            <div class="success-box" role="status" aria-live="polite">
+                <div class="success-circle">✓</div>
+
+                <div class="success-title">GENUINE PRODUCT</div>
+
+                <div class="success-text">
+                    This product has been successfully verified by Legrand.
+                    <br>
+                    Your product details match our verification records.
+                </div>
+
+                <div class="verify-badge">✓ Verified &amp; Original</div>
+
+                <div class="verified-summary">
+                    <div class="detail-row">
+                        <span>Product</span>
+                        <strong id="summaryProduct">Legrand MCB SP 32A C Curve</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>SKU</span>
+                        <strong id="summarySku">-</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Unique Code</span>
+                        <strong id="summaryUniqueCode">-</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Mobile Number</span>
+                        <strong id="summaryMobile">-</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Verification Status</span>
+                        <strong class="status-successful">SUCCESSFUL</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-actions">
+                <button type="button" id="verifyAnotherBtn" class="verify-btn w-100">
+                    Verify Another Product
+                </button>
+                <button type="button" id="viewProductBtn" class="secondary-btn w-100">
+                    View Product Details
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const loaderPage = document.getElementById("loaderPage");
+        const productPage = document.getElementById("productPage");
+        const verifyPage = document.getElementById("verifyPage");
+        const successPage = document.getElementById("successPage");
+
+        const progressBar = document.getElementById("progressBar");
+        const statusEl = document.getElementById("status");
+
+        const openVerifyBtn = document.getElementById("openVerifyBtn");
+        const rescanFromProductBtn = document.getElementById("rescanFromProductBtn");
+        const viewProductBtn = document.getElementById("viewProductBtn");
+        const verifyAnotherBtn = document.getElementById("verifyAnotherBtn");
+
+        const productVerifiedBadge = document.getElementById("productVerifiedBadge");
+        const productScannedPill = document.getElementById("productScannedPill");
+        const productStatusBox = document.getElementById("productStatusBox");
+        const productStatusText = document.getElementById("productStatusText");
+        const featureAuthIcon = document.getElementById("featureAuthIcon");
+        const featureAuthTitle = document.getElementById("featureAuthTitle");
+        const featureAuthSub = document.getElementById("featureAuthSub");
+
+        const verifyPageTitle = document.getElementById("verifyPageTitle");
+        const verifyForm = document.getElementById("verifyForm");
+        const backToProductBtn = document.getElementById("backToProductBtn");
+        const sendOtpBtn = document.getElementById("sendOtpBtn");
+        const otpFeedback = document.getElementById("otpFeedback");
+
+        const mobileInput = document.getElementById("mobileNumber");
+        const otpInput = document.getElementById("otpCode");
+        const skuInput = document.getElementById("skuCode");
+        const uniqueCodeInput = document.getElementById("uniqueCode");
+
+        const summaryProduct = document.getElementById("summaryProduct");
+        const summaryMobile = document.getElementById("summaryMobile");
+        const summarySku = document.getElementById("summarySku");
+        const summaryUniqueCode = document.getElementById("summaryUniqueCode");
+
+        const scannedProductName = document.querySelector(".product-name")?.textContent.trim() || "Legrand MCB SP 32A C Curve";
+
+        function formatDisplayMobile(rawValue) {
+            const trimmed = rawValue.trim();
+            const digits = trimmed.replace(/\D/g, "");
+            if (digits.length === 10) {
+                return `+91 ${digits}`;
+            }
+            if (digits.length === 12 && digits.startsWith("91")) {
+                return `+91 ${digits.slice(2)}`;
+            }
+            return trimmed;
+        }
+
+        const statusList = [
+            "Checking QR Code...",
+            "Reading Product Information...",
+            "Validating Product Code...",
+            "Checking Batch Number...",
+            "Fetching Product Specifications...",
+            "Product Details Ready..."
+        ];
+
+        let scanInterval = null;
+        let isVerified = false;
+
+        function showPage(activePage) {
+            [loaderPage, productPage, verifyPage, successPage].forEach((page) => {
+                page.classList.toggle("active", page === activePage);
+            });
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
+
+        function setProductVerifiedState(verified) {
+            isVerified = verified;
+            productVerifiedBadge.hidden = !verified;
+            productScannedPill.hidden = verified;
+            productStatusBox.classList.toggle("is-verified", verified);
+            productStatusText.textContent = verified ? "GENUINE" : "PENDING VERIFICATION";
+
+            featureAuthIcon.textContent = verified ? "✓" : "!";
+            featureAuthIcon.classList.toggle("pending", !verified);
+            featureAuthTitle.textContent = verified ? "Original Product" : "Authenticity Check Required";
+            featureAuthSub.textContent = verified
+                ? "Verified from Legrand database"
+                : "Tap Verify below to confirm product authenticity";
+
+            openVerifyBtn.hidden = verified;
+            rescanFromProductBtn.hidden = !verified;
+        }
+
+        function startScan() {
+            if (scanInterval) clearInterval(scanInterval);
+            setProductVerifiedState(false);
+            verifyForm.reset();
+            otpFeedback.hidden = true;
+            otpFeedback.textContent = "";
+
+            let progress = 0;
+            let step = 0;
+            progressBar.style.width = "0%";
+            statusEl.textContent = statusList[0];
+            showPage(loaderPage);
+
+            scanInterval = setInterval(() => {
+                progress += 16.67;
+                progressBar.style.width = Math.min(progress, 100) + "%";
+
+                if (step < statusList.length) {
+                    statusEl.textContent = statusList[step];
+                    step++;
+                }
+
+                if (progress >= 100) {
+                    clearInterval(scanInterval);
+                    scanInterval = null;
+                    setTimeout(() => {
+                        showPage(productPage);
+                    }, 500);
+                }
+            }, 600);
+        }
+
+        /***********************
+        ACCESSIBLE FORM VALIDATION
+        ************************/
+        const linkError = (el, shown) => {
+            const errorId = el.dataset.error;
+            if (!errorId) return;
+            const ids = (el.getAttribute("aria-describedby") || "")
+                .split(/\s+/)
+                .filter((id) => id && id !== errorId);
+            if (shown) ids.push(errorId);
+            if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+            else el.removeAttribute("aria-describedby");
+        };
+
+        const announcer = document.createElement("div");
+        announcer.setAttribute("aria-live", "polite");
+        announcer.classList.add("visually-hidden");
+        document.body.append(announcer);
+        let announceTimer;
+        let announcedField;
+
+        const spokenText = (node) => {
+            const copy = node.cloneNode(true);
+            copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+            copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => {
+                n.replaceWith(`${n.getAttribute("aria-label")}: `);
+            });
+            return copy.textContent.replace(/\s+/g, " ").trim();
+        };
+
+        const announceError = (el) => {
+            const error = document.getElementById(el.dataset.error);
+            if (!error) return;
+            const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : "";
+            clearTimeout(announceTimer);
+            announcer.textContent = "";
+            announcedField = el;
+            announceTimer = setTimeout(() => {
+                announcer.textContent = label + spokenText(error);
+            }, 500);
+        };
+
+        function validateMobileCustom() {
+            const digits = mobileInput.value.replace(/\D/g, "");
+            if (!mobileInput.value.trim()) {
+                mobileInput.setCustomValidity("Please enter your mobile number.");
+            } else if (digits.length < 10 || digits.length > 15) {
+                mobileInput.setCustomValidity("Enter a valid 10-digit mobile number.");
+            } else {
+                mobileInput.setCustomValidity("");
+            }
+        }
+
+        function validateTrimmedText(input, minLen, message) {
+            const trimmed = input.value.trim();
+            if (!trimmed || trimmed.length < minLen) {
+                input.setCustomValidity(message);
+            } else {
+                input.setCustomValidity("");
+            }
+        }
+
+        const dirtyState = new WeakMap();
+        const flagged = new WeakSet();
+        const announced = new WeakSet();
+
+        const syncFieldState = (el, { announce = false, forceShow = false } = {}) => {
+            if (!el.matches?.("input")) return;
+
+            if (el === mobileInput) validateMobileCustom();
+            if (el === skuInput) validateTrimmedText(skuInput, 3, "Enter the product SKU (at least 3 characters).");
+            if (el === uniqueCodeInput) validateTrimmedText(uniqueCodeInput, 4, "Enter the unique product code (at least 4 characters).");
+
+            const isValid = el.validity.valid;
+            const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+            if (forceShow) {
+                state.hasInteracted = true;
+                state.hasBlurred = true;
+                dirtyState.set(el, state);
+            }
+
+            const canShowFeedback = state.hasInteracted && state.hasBlurred;
+            const shouldFlagInvalid = canShowFeedback ? !isValid : false;
+
+            if (canShowFeedback) {
+                el.classList.toggle("user-invalid-fallback", !isValid);
+                el.classList.toggle("user-valid-fallback", isValid);
+            } else {
+                el.classList.remove("user-invalid-fallback", "user-valid-fallback");
+            }
+
+            if (shouldFlagInvalid) {
+                if (announce && !announced.has(el)) {
+                    announceError(el);
+                    announced.add(el);
+                }
+                el.setAttribute("aria-invalid", "true");
+                linkError(el, true);
+                flagged.add(el);
+            } else if (flagged.has(el) || el.getAttribute("aria-invalid") !== "true") {
+                el.setAttribute("aria-invalid", "false");
+                linkError(el, false);
+                flagged.delete(el);
+                announced.delete(el);
+                if (announcedField === el) {
+                    clearTimeout(announceTimer);
+                    announcer.textContent = "";
+                }
+            }
+        };
+
+        const formInputs = [...verifyForm.querySelectorAll("input")];
+        formInputs.forEach((el) => el.setAttribute("aria-invalid", "false"));
+
+        verifyForm.addEventListener("input", (e) => {
+            const el = e.target;
+            if (!el.matches?.("input")) return;
+            const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+            state.hasInteracted = true;
+            dirtyState.set(el, state);
+            if (el === otpInput) {
+                el.value = el.value.replace(/\D/g, "").slice(0, 6);
+            }
+            syncFieldState(el);
+        });
+
+        verifyForm.addEventListener("blur", (e) => {
+            const el = e.target;
+            if (!el.matches?.("input")) return;
+            const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+            state.hasBlurred = true;
+            dirtyState.set(el, state);
+            syncFieldState(el, { announce: true });
+        }, true);
+
+        verifyForm.addEventListener("reset", () => {
+            setTimeout(() => {
+                formInputs.forEach((el) => {
+                    dirtyState.delete(el);
+                    el.setCustomValidity("");
+                    el.classList.remove("user-invalid-fallback", "user-valid-fallback");
+                    el.setAttribute("aria-invalid", "false");
+                    linkError(el, false);
+                    flagged.delete(el);
+                    announced.delete(el);
+                });
+            });
+        });
+
+        /***********************
+        VERIFICATION PAGE & SUBMISSION FLOW
+        ************************/
+        openVerifyBtn.addEventListener("click", () => {
+            showPage(verifyPage);
+            verifyPageTitle.focus();
+        });
+
+        backToProductBtn.addEventListener("click", () => {
+            showPage(productPage);
+            openVerifyBtn.focus();
+        });
+
+        sendOtpBtn.addEventListener("click", () => {
+            syncFieldState(mobileInput, { forceShow: true });
+            if (!mobileInput.validity.valid) {
+                mobileInput.focus();
+                return;
+            }
+            otpFeedback.hidden = false;
+            otpFeedback.textContent = `OTP sent to ${mobileInput.value.trim()}. Demo OTP: 482910`;
+            otpInput.focus();
+        });
+
+        verifyForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            let firstInvalid = null;
+            formInputs.forEach((el) => {
+                syncFieldState(el, { forceShow: true });
+                if (!el.validity.valid && !firstInvalid) {
+                    firstInvalid = el;
+                }
+            });
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+                return;
+            }
+
+            summaryProduct.textContent = scannedProductName;
+            summaryMobile.textContent = formatDisplayMobile(mobileInput.value);
+            summarySku.textContent = skuInput.value.trim().toUpperCase();
+            summaryUniqueCode.textContent = uniqueCodeInput.value.trim().toUpperCase();
+
+            setProductVerifiedState(true);
+            showPage(successPage);
+            launchConfetti();
+        });
+
+        viewProductBtn.addEventListener("click", () => {
+            showPage(productPage);
+        });
+
+        verifyAnotherBtn.addEventListener("click", () => {
+            startScan();
+        });
+
+        rescanFromProductBtn.addEventListener("click", () => {
+            startScan();
+        });
+
+        /***********************
+        CONFETTI EFFECT
+        ************************/
+        function launchConfetti() {
+            const colors = [
+                "#E30613",
+                "#18b957",
+                "#FFD700",
+                "#0D6EFD",
+                "#FF6B6B",
+                "#111"
+            ];
+
+            for (let i = 0; i < 120; i++) {
+                const confetti = document.createElement("div");
+                confetti.className = "confetti";
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = (5 + Math.random() * 8) + "px";
+                confetti.style.height = (10 + Math.random() * 15) + "px";
+                confetti.style.borderRadius = "3px";
+                confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+                confetti.style.opacity = Math.random();
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        startScan();
+    </script>
+
+</body>
+
+</html>
